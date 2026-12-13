@@ -151,7 +151,13 @@ if __name__=='__main__':
     args=parser.parse_args()
     FONT=args.font
     if args.preset:
-        seq=[settings(json.loads(Path(args.preset).read_text(encoding='utf8')))]
+        payload=json.loads(Path(args.preset).read_text(encoding='utf8'))
+        if isinstance(payload,dict) and payload.get('id')=='MIX':
+            import render_mix
+            render_mix.writer.FONT=args.font
+            render_mix.render(args.file,args.fps,args.vertical,preset=payload)
+            raise SystemExit(0)
+        seq=[settings(payload)]
     elif args.id:
         seq=[settings({'id':args.id,'scene':args.scene,'shape':args.shape})]
     elif args.reel:

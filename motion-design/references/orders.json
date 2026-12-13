@@ -1,0 +1,60 @@
+{
+  "id": "MIX",
+  "duration": 4,
+  "scene": "studio",
+  "camera": "none",
+  "cameraStrength": 0,
+  "layers": [
+    {
+      "scale": 0.61,
+      "delay": 0,
+      "text": "ПЕРВОЕ ПОЛУГОДИЕ",
+      "id": "TX-04",
+      "enabled": true,
+      "strength": 1,
+      "speed": 1,
+      "color": "#9ef9cf",
+      "x": 480,
+      "y": 62
+    },
+    {
+      "scale": 1,
+      "delay": 0.25,
+      "text": "Заказы",
+      "unit": "шт.",
+      "rows": [
+        [
+          "Янв",
+          22
+        ],
+        [
+          "Фев",
+          34
+        ],
+        [
+          "Мар",
+          27
+        ],
+        [
+          "Апр",
+          61
+        ],
+        [
+          "Май",
+          53
+        ],
+        [
+          "Июн",
+          85
+        ]
+      ],
+      "id": "DG-01",
+      "enabled": true,
+      "strength": 1,
+      "speed": 1,
+      "color": "#9ef9cf",
+      "x": 480,
+      "y": 309
+    }
+  ]
+}

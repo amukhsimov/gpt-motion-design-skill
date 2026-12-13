@@ -22,7 +22,15 @@ jobs:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - run: python -m pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
       - run: python build.py --test --with-skill
+      - run: python catalog/test_browser.py
+      - run: python catalog/test_mix.py
+      - run: python catalog/test_graphics.py
+      - run: python motion-design/scripts/render_motion.py orders.mp4 --preset motion-design/references/orders.json --vertical --fps 24
+      - run: ffmpeg -v error -xerror -i orders.mp4 -f null -
+      - run: python motion-design/scripts/render_motion.py storm.mp4 --preset motion-design/references/storm.json --vertical --fps 24
+      - run: ffmpeg -v error -xerror -i storm.mp4 -f null -
       - uses: actions/upload-artifact@v4
         with:
           name: motion-design

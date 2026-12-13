@@ -1,0 +1,43 @@
+{
+  "id": "MIX",
+  "duration": 4,
+  "scene": "city",
+  "camera": "none",
+  "cameraStrength": 0,
+  "layers": [
+    {
+      "id": "ENV-09",
+      "enabled": true,
+      "strength": 0.85,
+      "speed": 1,
+      "color": "#c6bcff",
+      "x": 686,
+      "y": 309
+    },
+    {
+      "id": "LT-08",
+      "enabled": true,
+      "strength": 0.76,
+      "speed": 1,
+      "color": "#8ad6ff",
+      "x": 480,
+      "y": 358
+    },
+    {
+      "id": "ENV-08",
+      "enabled": true,
+      "strength": 0.8,
+      "speed": 1,
+      "color": "#88d7ff",
+      "x": 480,
+      "y": 358
+    },
+    {
+      "id": "ENV-01",
+      "enabled": true,
+      "strength": 0.8,
+      "speed": 1,
+      "color": "#bbdeff"
+    }
+  ]
+}

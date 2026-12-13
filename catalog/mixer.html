@@ -1,0 +1,30 @@
+<div id="mixer" class="grid">
+ <div class="panel">
+  <div class="row space"><h2>Слои <span id="layerCount" class="small"></span></h2><button id="solo" aria-pressed="false" title="Предпросмотр выбранного слоя. JSON сохраняет все слои">Соло</button><button id="bypass" aria-pressed="false">До / после</button><button id="clear" class="ghost">Очистить</button></div>
+  <div id="stack"></div>
+  <p class="soft">Верхний слой рисуется последним. Нажмите на эффект в каталоге, чтобы добавить или выбрать его.</p>
+  <div class="row files"><button id="load">Открыть JSON</button><input id="inputMix" type="file" accept=".json" hidden><span class="soft">↓ JSON сохраняет всю композицию</span></div>
+ </div>
+ <div class="panel">
+  <div id="layerControls">
+   <div class="row space"><h2 id="layerName"></h2><input aria-label="Цвет слоя" id="layerColor" type="color"><button id="restore" class="ghost">↺ Сбросить слой</button></div>
+   <div id="editor" hidden>
+    <label>Текст или заголовок<input type="text" id="titleInput" maxlength="70"></label>
+    <label>Вторая строка<input type="text" id="subInput" maxlength="55"></label>
+    <label>Значение<input type="text" id="valueInput" inputmode="decimal"></label>
+    <label>Единица измерения<input type="text" id="unitInput" maxlength="10"></label>
+    <label>Начало слов в секундах · через пробел<input type="text" id="cueInput" placeholder="Автоматически"></label>
+    <label><span id="rowLabel"></span><textarea id="dataInput" rows="5" maxlength="390" spellcheck="false"></textarea></label>
+    <label class="field">Масштаб<input type="range" min="40" max="140" id="zoomInput"><output id="zoomText"></output></label>
+    <label class="field">Задержка<input type="range" min="0" max="11.95" step=".05" id="delayInput"><output id="delayText"></output></label>
+   </div>
+   <p id="warning" role="alert" hidden></p>
+   <label class="field">Сила<input type="range" id="opacity" min="0" max="100"><output id="opacityText"></output></label>
+   <label class="field">Скорость<input type="range" id="speed" min="25" max="200"><output id="speedText"></output></label>
+   <p id="layerNote" class="soft"></p>
+  </div>
+  <div class="row space format"><h3>Вся сцена</h3><select aria-label="Формат кадра" id="aspect"><option value="wide">16:9</option><option value="tall">9:16</option></select></div>
+  <label class="field">Длительность<input type="range" id="length" min=".5" max="12" step=".1"><output id="lengthText"></output></label>
+  <label class="field" id="camRow">Камера<input type="range" id="camAmount" min="0" max="100"><output id="camText"></output></label>
+ </div>
+</div>

@@ -17,6 +17,8 @@ images={p.stem:'data:image/png;base64,'+base64.b64encode(p.read_bytes()).decode(
 payload=dict(images=images,effects=EFFECTS,plane=PLANE,masks=MASKS,depth=DEPTH)
 js=(root/'cinema.js').read_text(encoding='utf8').replace('/*CINEMA*/',json.dumps(payload,ensure_ascii=False,separators=(',',':')))
 result=result.replace('/*RENDER*/',js)
+for name in ["graphics.js","editor.js","effects.js","mixer.html","mixer.css","composer.js"]:
+    result=result.replace("/*"+name+"*/",(root/name).read_text(encoding="utf8"))
 if '--check'  in sys.argv:
     if not target.exists() or target.read_text(encoding='utf8')!=result:
         sys.exit('Regenerate catalog with python catalog/generate.py')
