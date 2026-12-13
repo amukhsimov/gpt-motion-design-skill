@@ -26,13 +26,14 @@ args=parser.parse_args()
 dest = root/'dist'/f'motion-design-v{version}.zip'
 dest.parent.mkdir(exist_ok=True)
 with ZipFile(dest,'w') as archive:
-    files = [src/'README.md',src/'SKILL.md',src/'references'/'styles.jpg',src/'references'/'effects.jpg']
+    files = [src/'README.md',src/'SKILL.md',src/'references'/'styles.jpg',src/'references'/'effects.jpg',src/'references'/'catalog.html']
     files.extend(sorted((src/'scripts').glob('*.py')))
     for file in files:
         if file.is_symlink() or not file.resolve().is_relative_to(src.resolve()):
             raise ValueError(file)
         archive.writestr(ZipInfo(file.relative_to(root).as_posix()),file.read_bytes(),compress_type=ZIP_DEFLATED)
 if args.test:
+    sp.run([sys.executable,str(root/'catalog'/'generate.py'),'--check'],check=True)
     with tempfile.TemporaryDirectory() as tmp:
         with ZipFile(dest) as archive:
             assert archive.testzip() is None
@@ -41,9 +42,12 @@ if args.test:
         def run(*cmd):
             sp.run(cmd,cwd=cwd,check=True)
         run(sys.executable,'scripts/check.py')
-        for script,seconds in [('example',4),('showcase',15)]:
+        run(sys.executable,'scripts/check_motion.py')
+        (cwd/'preset.json').write_text('{"id":"MD-06","duration":2.4,"strength":0.73,"color":"#7edcfe"}')
+        for script,seconds,options in [('example',4,[]),('showcase',15,[]),
+             ('card',5,['--vertical','--fps','60']),('render_motion',2.4,['--preset','preset.json'])]:
             video=script+'.mp4'
-            run(sys.executable,'scripts/'+script+'.py',video)
+            run(sys.executable,'scripts/'+script+'.py',video,*options)
             run('ffmpeg','-v','error','-xerror','-i',video,'-f','null','-')
             probe=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',video],cwd=cwd))
             streams=probe['streams']
