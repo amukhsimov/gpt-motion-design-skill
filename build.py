@@ -22,34 +22,71 @@ if '## '+version+'\n' not in (root/'CHANGELOG.md').read_text(encoding='utf8'):
     raise SystemExit('Add a changelog entry')
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--test',action='store_true')
+parser.add_argument('--with-skill', action='store_true', help='Also package the standalone skill for manual installation')
 args=parser.parse_args()
-dest = root/'dist'/f'motion-design-v{version}.zip'
-dest.parent.mkdir(exist_ok=True)
-with ZipFile(dest,'w') as archive:
-    files = [src/'README.md',src/'SKILL.md',src/'references'/'styles.jpg',src/'references'/'effects.jpg',src/'references'/'catalog.html']
-    files.extend(sorted((src/'references'/'scenes').glob('*.png')))
-    files.extend(sorted((src/'scripts').glob('*.py')))
-    for file in files:
-        if file.is_symlink() or not file.resolve().is_relative_to(src.resolve()):
-            raise ValueError(file)
-        archive.writestr(ZipInfo(file.relative_to(root).as_posix()),file.read_bytes(),compress_type=ZIP_DEFLATED)
-plugin = dest.with_name(f'motion-design-plugin-v{version}.zip')
-manifest = {
-    'name': 'motion-design', 'version': version,
-    'description': 'Motion Design — 2D-анимация, инфографика и экспорт MP4.',
-    'skills': './skills/'
+dist = root/'dist'
+dist.mkdir(exist_ok=True)
+plugin = dist/f'motion-design-plugin-v{version}.zip'
+interface = {
+    'displayName': 'Motion Design',
+    'shortDescription': '2D-анимация и инфографика',
+    'longDescription': 'Создавайте раскадровки и 2D-анимации, выбирайте эффекты в каталоге и экспортируйте MP4 со звуком в среде с Python и FFmpeg.',
+    'developerName': 'Motion Design',
+    'category': 'Creativity',
+    'capabilities': ['Read', 'Write']
 }
-manifest_path = '.codex-plugin/plugin.json'
-with ZipFile(dest) as skill, ZipFile(plugin,'w') as archive:
-    archive.writestr(ZipInfo(manifest_path),json.dumps(manifest,ensure_ascii=False,indent=2).encode())
-    for name in skill.namelist():
-        archive.writestr(ZipInfo('skills/'+name),skill.read(name),compress_type=ZIP_DEFLATED)
-with ZipFile(plugin) as archive, ZipFile(dest) as skill:
-    assert archive.testzip() is None
-    assert json.loads(archive.read(manifest_path)) == manifest
-    assert archive.read('skills/motion-design/SKILL.md').startswith(b'---')
-    assert all(skill.read(n)==archive.read('skills/'+n) for n in skill.namelist())
-print(plugin)
+identity = {
+    'name': 'motion-design', 'version': version,
+    'description': 'Motion Design — 2D-анимация, инфографика и экспорт MP4.'
+}
+manifests = {
+    'plugin.json': {
+        '$schema': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
+        **identity, 'extensions': {'com.openai': {'interface': interface}}
+    },
+    '.codex-plugin/plugin.json': {**identity, 'interface': interface, 'skills': './skills/'}
+}
+files = [src/'README.md',src/'SKILL.md',src/'references'/'styles.jpg',src/'references'/'effects.jpg',src/'references'/'catalog.html']
+files.extend(sorted((src/'references'/'scenes').glob('*.png')))
+files.extend(sorted((src/'scripts').glob('*.py')))
+payload = {}
+for file in files:
+    if file.is_symlink() or not file.resolve().is_relative_to(src.resolve()):
+        raise ValueError(file)
+    payload[file.relative_to(root).as_posix()] = file.read_bytes()
+
+def pack(dest, entries):
+    with ZipFile(dest,'w') as archive:
+        for name,data in entries.items():
+            archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+    with ZipFile(dest) as archive:
+        if archive.testzip() or any(archive.read(k)!=v for k,v in entries.items()):
+            raise ValueError('Failed ZIP integrity check')
+
+pack(plugin, {**{k:json.dumps(v,ensure_ascii=False,indent=2).encode() for k,v in manifests.items()},
+              **{'skills/'+name:data for name,data in payload.items()}})
+with ZipFile(plugin) as archive:
+    legacy = json.loads(archive.read('.codex-plugin/plugin.json'))
+    portable = json.loads(archive.read('plugin.json'))
+    ui = legacy['interface']
+    if ui != portable['extensions']['com.openai']['interface']:
+        raise ValueError('Inconsistent plugin interfaces')
+    for field in ('displayName','shortDescription','longDescription','developerName','category'):
+        value=ui.get(field)
+        if not isinstance(value,str) or not value.strip():
+            raise ValueError(f'Invalid interface.{field}')
+    caps=ui.get('capabilities')
+    if not isinstance(caps,list) or not all(isinstance(c,str) and c.strip() for c in caps):
+        raise ValueError('Invalid interface.capabilities')
+    if len(ui['shortDescription'])>30 or ui['category']!='Creativity':
+        raise ValueError('Check plugin listing metadata')
+    if not archive.read('skills/motion-design/SKILL.md').startswith(b'---'):
+        raise ValueError('Missing skill frontmatter')
+print('Для импорта через Plugins —',plugin)
+if args.with_skill:
+    skill = dist/f'motion-design-v{version}.zip'
+    pack(skill,payload)
+    print('Только для ручной установки скилла —',skill)
 if args.test:
     sp.run([sys.executable,str(root/'catalog'/'generate.py'),'--check'],check=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -76,4 +113,3 @@ if args.test:
         times=json.loads((cwd/'sample.json').read_text())['requested_times_s']
         assert len(times)==8 and abs(times[2]-1.9)<.0001
         assert (cwd/'sample.png').read_bytes().startswith(b'\x89PNG')
-print(dest)
