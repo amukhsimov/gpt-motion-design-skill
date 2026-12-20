@@ -47,6 +47,7 @@ manifests = {
     '.codex-plugin/plugin.json': {**identity, 'interface': interface, 'skills': './skills/'}
 }
 files = [src/'README.md',src/'SKILL.md',src/'references'/'styles.jpg',src/'references'/'effects.jpg',src/'references'/'catalog.html',src/'references'/'storm.json',src/'references'/'orders.json',src/'references'/'ride.json',src/'references'/'thunder.json',src/'references'/'journey.json']
+files.append(src/'references'/'illustrated.svg')
 files.extend(sorted((src/'references'/'scenes').glob('*.png')))
 files.extend(sorted((src/'scripts').glob('*.py')))
 payload = {}

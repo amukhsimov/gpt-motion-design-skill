@@ -14,6 +14,31 @@ from cinema import EFFECTS, cinema
 import base64, io
 from PIL import Image, ImageStat, ImageChops
 
+def check_illustrations(browser):
+    """Both columns cut together. Only the second can move inside a shot."""
+    svg = (root / 'motion-design/references/illustrated.svg').read_text(encoding='utf8')
+    page = browser.new_page(viewport={'width': 960, 'height': 604})
+    page.set_content('<style>body{margin:0}svg{display:block}</style>' + svg)
+    stage = page.locator('svg')
+    stage.evaluate('svg => svg.pauseAnimations()')
+
+    def panels(seconds):
+        stage.evaluate('(svg,t) => svg.setCurrentTime(t)', seconds)
+        with Image.open(io.BytesIO(page.screenshot())) as im:
+            return [im.crop((x, 88, x + 444, 578)).tobytes() for x in (24, 492)]
+
+    previous = None
+    for start, end in [(0, 1.5), (1.5, 3.2), (3.2, 5.2)]:
+        times = (start + .01, (start + end) / 2, end - .01)
+        first, middle, last = map(panels, times)
+        assert first[0] == middle[0] == last[0], start
+        assert first[1] != middle[1] or middle[1] != last[1], start
+        if previous:
+            assert all(previous[i] != first[i] for i in (0, 1)), start
+        previous = last
+    page.close()
+
+
 with sync_playwright() as lib, tempfile.TemporaryDirectory() as tmp:
     browser=lib.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
     page=browser.new_page(viewport={'width':1380,'height':900},reduced_motion='reduce')
@@ -84,5 +109,6 @@ with sync_playwright() as lib, tempfile.TemporaryDirectory() as tmp:
         error=max(abs(a-b) for j,pt in enumerate(pts) for a,b in zip(pt,pose(key,j/100,.73)))
         assert error<.001,(key,error)
     assert not errors,errors
+    check_illustrations(browser)
     browser.close()
 print('Catalog OK')
