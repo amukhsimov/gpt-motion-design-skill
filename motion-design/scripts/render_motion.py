@@ -107,26 +107,34 @@ def clip(p,size,fps,t):
     return frame(size,p,t)
 
 
-def export(path,seq,size,fps,hold,renderer=clip,soundtrack=None):
+def export(path,seq,size,fps,hold,renderer=clip,soundtrack=None,stereo_pcm=None):
     frames=[max(2,round((p['duration']+hold)*fps)) for p in seq]
-    audio=np.zeros(round(48000*sum(frames)/fps))
-    offset=0
-    for i,(p,n) in enumerate(zip(seq,frames)):
-        swoosh(audio,offset+.12*p['duration'],.6*p['duration'],.06)
-        ping(audio,offset+.78*p['duration'],[440,554,659,880][i%4],.09)
-        offset+=n/fps
-    if soundtrack is not None:
-        audio.fill(0)
-        soundtrack(audio)
-    audio[-960:]*=np.linspace(1,0,960)
+    total=round(48000*sum(frames)/fps)
+    if stereo_pcm is not None:
+        if len(stereo_pcm)!=4*total:
+            raise ValueError('Invalid stereo PCM length')
+        channels,pcm=2,stereo_pcm
+    else:
+        audio=np.zeros(round(48000*sum(frames)/fps))
+        offset=0
+        for i,(p,n) in enumerate(zip(seq,frames)):
+            swoosh(audio,offset+.12*p['duration'],.6*p['duration'],.06)
+            ping(audio,offset+.78*p['duration'],[440,554,659,880][i%4],.09)
+            offset+=n/fps
+        if soundtrack is not None:
+            audio.fill(0)
+            soundtrack(audio)
+        audio[-960:]*=np.linspace(1,0,960)
+        channels,pcm=1,(audio.clip(-1,1)*32000).astype('<i2').tobytes()
     with tempfile.TemporaryDirectory() as root:
         wav=Path(root)/'track.wav'
         with wave.open(str(wav),'wb') as sound:
-            sound.setparams((1,2,48000,0,'NONE',''))
-            sound.writeframes((audio.clip(-1,1)*32000).astype('<i2').tobytes())
+            sound.setparams((channels,2,48000,0,'NONE',''))
+            sound.writeframes(pcm)
         cmd=['ffmpeg','-n','-loglevel','error','-f','rawvideo','-s','%dx%d'%size,
             '-pix_fmt','rgb24','-r',str(fps),'-i','-','-i',str(wav),'-c:v','libx264',
-            '-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-movflags','faststart','-c:a','aac',str(path)]
+            '-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-movflags','faststart','-c:a','aac',
+            *(['-b:a','320k'] if channels==2 else []),str(path)]
         with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
             for p,n in zip(seq,frames):
                 for i in range(n):
@@ -145,13 +153,19 @@ if __name__=='__main__':
     g.add_argument('--reel',choices=['camera','transitions','both'])
     parser.add_argument('--scene',default='bay',choices=['bay','city'])
     parser.add_argument('--shape',default='star',choices=list(MASKS))
-    parser.add_argument('--fps',type=int,default=30,choices=[24,25,30,50,60])
+    parser.add_argument('--fps',type=int,choices=[24,25,30,50,60])
     parser.add_argument('--vertical',action='store_true')
     parser.add_argument('--font',default=FONT)
     args=parser.parse_args()
     FONT=args.font
+    fps_override=args.fps
+    args.fps=args.fps or 30
     if args.preset:
         payload=json.loads(Path(args.preset).read_text(encoding='utf8'))
+        if isinstance(payload,dict) and payload.get('id')=='MDP':
+            import render_project
+            render_project.render(args.file,payload,fps_override,args.vertical)
+            raise SystemExit(0)
         if isinstance(payload,dict) and payload.get('id')=='MIX':
             import render_mix
             render_mix.writer.FONT=args.font

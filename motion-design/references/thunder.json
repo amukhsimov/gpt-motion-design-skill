@@ -1,0 +1,113 @@
+{
+  "audio": {
+    "master": 0,
+    "files": [],
+    "tracks": [
+      {
+        "sound": "SFX-26",
+        "source": "ENV-01",
+        "event": "start",
+        "offset": 0,
+        "volume": -10,
+        "pan": -0.28,
+        "pitch": 0,
+        "fadeIn": 0.18,
+        "fadeOut": 0.32,
+        "length": 0,
+        "loop": true,
+        "mute": false,
+        "solo": false
+      },
+      {
+        "sound": "SFX-28",
+        "source": "ENV-08",
+        "event": "start",
+        "offset": 0,
+        "volume": -15,
+        "pan": 0.4,
+        "pitch": 0,
+        "fadeIn": 0.18,
+        "fadeOut": 0.32,
+        "length": 0,
+        "loop": true,
+        "mute": false,
+        "solo": false
+      },
+      {
+        "sound": "SFX-30",
+        "source": "ENV-09",
+        "event": "marks",
+        "offset": 0.09,
+        "volume": -2,
+        "pan": 0.12,
+        "pitch": 0,
+        "fadeIn": 0,
+        "fadeOut": 0.025,
+        "length": 0,
+        "loop": false,
+        "mute": false,
+        "solo": false
+      },
+      {
+        "sound": "SFX-06",
+        "source": "TX-06",
+        "event": "start",
+        "offset": 0,
+        "volume": -10,
+        "pan": 0,
+        "pitch": 0,
+        "fadeIn": 0,
+        "fadeOut": 0.025,
+        "length": 0,
+        "loop": false,
+        "mute": false,
+        "solo": false
+      }
+    ]
+  },
+  "id": "MIX",
+  "duration": 4,
+  "scene": "city",
+  "camera": "none",
+  "cameraStrength": 0,
+  "layers": [
+    {
+      "id": "ENV-09",
+      "enabled": true,
+      "strength": 1,
+      "speed": 1,
+      "color": "#c6bcff",
+      "x": 686,
+      "y": 309
+    },
+    {
+      "id": "ENV-08",
+      "enabled": true,
+      "strength": 0.78,
+      "speed": 1,
+      "color": "#88d7ff",
+      "x": 480,
+      "y": 358
+    },
+    {
+      "id": "ENV-01",
+      "enabled": true,
+      "strength": 0.9,
+      "speed": 1,
+      "color": "#bbdeff"
+    },
+    {
+      "scale": 1,
+      "delay": 0.3,
+      "text": "Ночная гроза",
+      "subtitle": "Дождь, волны и раскаты грома",
+      "id": "TX-06",
+      "enabled": true,
+      "strength": 1,
+      "speed": 1,
+      "color": "#88bcff",
+      "x": 480,
+      "y": 420
+    }
+  ]
+}

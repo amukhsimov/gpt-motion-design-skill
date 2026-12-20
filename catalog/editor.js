@@ -6,7 +6,7 @@ function loadEditor(l){
  showWarning();
  $('aspect').value=mix.vertical?'tall':'wide';
  document.body.classList.toggle('portrait',!!mix.vertical);
- $('editor').hidden=!l||!FX.byId.get(l.id).kind;
+ $('editor').hidden=!l||Assets.byId.has(l.id)||!FX.byId.get(l.id).kind;
  if($('editor').hidden)return;
  for(const [id,key] of Object.entries(inputs)){
   const field=$(id);field.parentElement.hidden=!(key in l);
@@ -49,6 +49,7 @@ $('aspect').onchange=()=>{
 };
 function canExport(){
  if(tab<3)return true;
+ if(tab===10){validateMix(mix);return true}
  if(!$('editor').hidden&&!$('warning').hidden)editGraphics();
  if(!$('warning').hidden){$('warning').scrollIntoView({block:'center'});return false}
  validateMix(mix);return true

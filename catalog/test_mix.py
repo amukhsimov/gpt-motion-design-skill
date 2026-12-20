@@ -15,6 +15,8 @@ with sync_playwright() as lib, TemporaryDirectory() as tmp:
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.set_content((root/'motion-design/references/catalog.html').read_text(encoding='utf8'))
     page.wait_for_function('loaded')
+    page.click('#openCatalog')
+    page.locator('#tabs button').nth(5).click()
     read=lambda:page.evaluate('preset()')
     page.select_option('#recipes','0')
     assert read()['id']=='MIX' and len(read()['layers'])==3

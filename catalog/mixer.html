@@ -8,6 +8,24 @@
  <div class="panel">
   <div id="layerControls">
    <div class="row space"><h2 id="layerName"></h2><input aria-label="Цвет слоя" id="layerColor" type="color"><button id="restore" class="ghost">↺ Сбросить слой</button></div>
+   <div id="assetEditor" hidden>
+    <div class="assetGrid">
+     <label>Действие<select id="actionSelect"></select></label>
+     <label>Траектория<select id="pathSelect"><option value="fixed">На месте</option><option value="line">По прямой</option><option value="arc">По дуге</option></select></label>
+    </div>
+    <label class="row space" id="pointRow">Нажатие в кадре меняет<select id="positionMode"><option value="start">Начало</option><option value="end">Конец</option></select></label>
+    <div class="row space"><label class="row"><input type="color" id="accentInput"><span id="accentLabel">Второй цвет</span></label>
+     <label class="row"><input type="checkbox" id="flipInput">Отразить</label></div>
+    <label class="row" id="groundRow"><input type="checkbox" id="groundInput">Показать поверхность</label>
+    <label class="field">Размер<input type="range" id="assetScale" min="20" max="160"><output id="assetScaleOut"></output></label>
+    <label class="field">Поворот<input type="range" id="assetAngle" min="-180" max="180"><output id="assetAngleOut"></output></label>
+    <label class="field">Задержка<input type="range" id="assetDelay" min="0" max="11.95" step=".05"><output id="assetDelayOut"></output></label>
+    <button id="callout" class="attach">＋ Выноска с привязкой</button>
+   </div>
+   <div class="assetGrid" id="attachment" hidden>
+    <label>Привязать к<select id="bindLayer"></select></label>
+    <label>Точка<select id="bindPoint"></select></label>
+   </div>
    <div id="editor" hidden>
     <label>Текст или заголовок<input type="text" id="titleInput" maxlength="70"></label>
     <label>Вторая строка<input type="text" id="subInput" maxlength="55"></label>

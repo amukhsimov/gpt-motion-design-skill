@@ -12,7 +12,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,6 +27,18 @@ jobs:
       - run: python catalog/test_browser.py
       - run: python catalog/test_mix.py
       - run: python catalog/test_graphics.py
+      - run: python catalog/test_assets.py
+      - run: python catalog/test_sound.py
+      - run: python catalog/test_project.py
+      - run: python motion-design/scripts/render_project.py journey.mp4 --preset motion-design/references/journey.json
+      - run: python motion-design/scripts/export_sounds.py journey.wav --preset motion-design/references/journey.json
+      - run: python catalog/check_stereo.py journey.wav journey.mp4
+      - run: python motion-design/scripts/export_sounds.py thunder.wav --preset motion-design/references/thunder.json
+      - run: python motion-design/scripts/render_motion.py thunder.mp4 --preset motion-design/references/thunder.json --fps 24
+      - run: ffmpeg -v error -xerror -i thunder.mp4 -f null -
+      - run: python catalog/check_stereo.py thunder.wav thunder.mp4
+      - run: python motion-design/scripts/render_motion.py ride.mp4 --preset motion-design/references/ride.json --fps 24
+      - run: ffmpeg -v error -xerror -i ride.mp4 -f null -
       - run: python motion-design/scripts/render_motion.py orders.mp4 --preset motion-design/references/orders.json --vertical --fps 24
       - run: ffmpeg -v error -xerror -i orders.mp4 -f null -
       - run: python motion-design/scripts/render_motion.py storm.mp4 --preset motion-design/references/storm.json --vertical --fps 24

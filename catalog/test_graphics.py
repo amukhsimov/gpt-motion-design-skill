@@ -14,8 +14,11 @@ with sync_playwright() as lib, TemporaryDirectory() as tmp:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.set_content((root/'catalog.html').read_text(encoding='utf8'))
     page.wait_for_function('loaded')
+    page.click('#openCatalog')
+    page.locator('#tabs button').nth(7).click()
+    page.select_option('#recipes','5')
     assert page.evaluate('preset()')==json.loads((root/'orders.json').read_text())
-    assert page.evaluate('motion.length+films.length+FX.defs.length')==84
+    assert page.evaluate('motion.length+films.length+FX.defs.length')==108
     assert page.evaluate('Graphics.domain([-8,17])')==[-8,17]
     assert page.evaluate('Graphics.domain([0,0])')==[0,1]
     assert page.evaluate('Graphics.domain([-9,-20])')==[-20,0]

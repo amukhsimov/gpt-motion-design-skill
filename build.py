@@ -30,7 +30,7 @@ plugin = dist/f'motion-design-plugin-v{version}.zip'
 interface = {
     'displayName': 'Motion Design',
     'shortDescription': '2D-анимация и инфографика',
-    'longDescription': 'Анимируйте текст и данные, сочетайте слои в каталоге и экспортируйте MP4 со звуком. Для MIX нужны Python, FFmpeg, Playwright и Chromium.',
+    'longDescription': 'Монтируйте 2D-сцены, ключевые кадры, переходы и звук на общей шкале. Сохраняйте проекты MDP, WAV и MP4. Для экспорта с AAC нужны Python, FFmpeg, Playwright и Chromium.',
     'developerName': 'Motion Design',
     'category': 'Creativity',
     'capabilities': ['Read', 'Write']
@@ -46,7 +46,7 @@ manifests = {
     },
     '.codex-plugin/plugin.json': {**identity, 'interface': interface, 'skills': './skills/'}
 }
-files = [src/'README.md',src/'SKILL.md',src/'references'/'styles.jpg',src/'references'/'effects.jpg',src/'references'/'catalog.html',src/'references'/'storm.json',src/'references'/'orders.json']
+files = [src/'README.md',src/'SKILL.md',src/'references'/'styles.jpg',src/'references'/'effects.jpg',src/'references'/'catalog.html',src/'references'/'storm.json',src/'references'/'orders.json',src/'references'/'ride.json',src/'references'/'thunder.json',src/'references'/'journey.json']
 files.extend(sorted((src/'references'/'scenes').glob('*.png')))
 files.extend(sorted((src/'scripts').glob('*.py')))
 payload = {}

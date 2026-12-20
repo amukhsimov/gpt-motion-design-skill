@@ -1,0 +1,47 @@
+<div id="desk">
+ <div class="dBar">
+  <div class="logo"><svg width="28" height="28" viewBox="0 0 32 32" fill="#bdfb75"><path d="M0 26 10 6h6L6 26zm10 0L20 6h6L16 26zm10 0 9-18v18z"/></svg>Motion Design <span class="badge">1.0</span></div>
+  <input id="dTitle" maxlength="90" aria-label="Название проекта">
+  <div class="dRow"><button id="dUndo" title="Отменить · Ctrl Z">↶</button><button id="dRedo" title="Повторить · Ctrl Shift Z">↷</button></div>
+  <div class="dRow"><button id="dNew">Новый</button><button id="dOpen">Открыть</button><input id="dFile" type="file" accept=".json" hidden><button id="dSave">↓ Проект</button><button id="dWav">↓ WAV</button><button id="dMovie" class="primary">Экспорт MP4</button></div>
+ </div>
+ <div id="dMain">
+  <div class="dSide">
+   <div class="dRow"><h3>Сцены</h3><output id="dCount"></output><button class="dPush" id="openCatalog">Каталог</button></div>
+   <div id="dCards"></div>
+   <div class="dRow"><select id="dRecipes" aria-label="Шаблон новой сцены"><option value="-1">Чистая сцена</option></select><button id="dAdd" title="Вставить после выделенной сцены">＋</button></div>
+   <div class="dRow"><button id="dUp" title="Раньше">↑</button><button id="dDown" title="Позже">↓</button><button id="dCopy">Копия</button><button id="dDel">Удалить</button></div>
+  </div>
+  <div id="dCenter">
+   <div class="dRow"><button id="editScene">Слои и эффекты</button><button id="editSound">Звук</button>
+    <select id="dSize" class="dPush" aria-label="Формат"><option value="h">16:9 · 960×540</option><option value="v">9:16 · 540×960</option></select>
+    <select id="dRate" aria-label="Частота кадров"></select>
+   </div>
+   <div id="dScreen"><canvas id="dFrame" title="Потяните кадр, чтобы сдвинуть выбранный слой и записать ключ"></canvas></div>
+   <div class="dRow"><button id="dHome" title="В начало">|◀︎</button><button id="dPrev" title="Предыдущий кадр">‹</button><button id="dPlay" class="primary" title="Пуск или пауза · Пробел">▶︎</button><button id="dNext" title="Следующий кадр">›</button>
+    <input type="range" id="dSeek" min="0" step="1" aria-label="Кадр проекта"><output id="dTime"></output></div>
+  </div>
+  <div class="dSide" id="dProps">
+   <div class="dRow"><h3>Сцена</h3><output class="dPush" id="dLocal"></output></div>
+   <div class="dRow"><input id="dName" maxlength="90" aria-label="Название сцены"><label>Сек.<input id="dLength" type="number" min=".5" max="12" step=".1"></label></div>
+   <div class="dRow"><label>Камера<select id="dCamera"><option value="none">Статика</option></select></label></div>
+   <div class="dRow"><label>Переход к следующей<select id="dCut"><option value="none">Склейка</option></select></label><label>Сек.<input id="dOverlap" type="number" min=".05" max="3" step=".05"></label></div>
+   <div class="dRow"><h3>Анимация слоя</h3><output class="dPush" id="dKeys"></output></div>
+   <select id="dLayer" aria-label="Слой"></select>
+   <div id="dParams">
+    <div class="dFields"><label>Вход, с<input type="number" id="dIn" step=".01"></label><label>Выход, с<input type="number" id="dOut" step=".01"></label>
+    <label>Сдвиг X<input type="number" id="dX" min="-1920" max="1920"></label><label>Сдвиг Y<input type="number" id="dY" min="-1080" max="1080"></label>
+    <label>Масштаб, %<input type="number" id="dScale" min="1" max="500"></label><label>Поворот, °<input type="number" id="dAngle" min="-1080" max="1080"></label>
+    <label>Видимость, %<input type="number" id="dOpacity" min="0" max="100"></label><label>До след. ключа<select id="dEase"></select></label></div>
+    <div class="dRow"><button id="dKey">＋ Ключ</button><button id="dDrop">Удалить ключ</button></div>
+    <small>Изменение значения записывает ключ. Ромб на шкале можно переместить.</small>
+   </div>
+  </div>
+ </div>
+ <div id="dBottom">
+  <div class="dRow"><h3>Монтаж</h3><span id="dInfo"></span><span class="dPush"></span><button id="dFit">Вся шкала</button><button id="dMinus">−</button><button id="dPlus">＋</button></div>
+  <div id="dScroll"><div id="dGrid"></div></div>
+ </div>
+</div>
+<div id="backBar"><button id="dBack">← В проект</button><b id="dTarget"></b><button class="primary" id="dApply">Применить</button></div>
+<dialog id="dProgress"><b>Экспорт MP4</b><progress id="dMeter" max="1"></progress><button id="dCancel">Отменить</button></dialog>

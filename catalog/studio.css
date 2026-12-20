@@ -1,0 +1,70 @@
+body.workbench>header,body.workbench>main,body.workbench>#backBar,body:not(.workbench)>#desk{display:none}
+#backBar{display:flex;align-items:center;justify-content:center;gap:15px;padding:8px;background:#202728;flex-wrap:wrap}
+#desk{font-size:13px;--cyan:#85d6ef;--tile:#191c20;--gold:#ffb880;max-width:2100px;margin:auto}
+#desk *{min-width:0;scrollbar-width:thin;scrollbar-color:#434b53 transparent}
+#desk button,#desk input:not([type=range]),#desk select{padding:7px 9px;border-radius:6px;line-height:16px}
+#desk button{white-space:nowrap;justify-content:center}
+#desk button:disabled,#desk select:disabled{opacity:.42;cursor:default}
+#desk input:not([type=range]),#desk select{background:#111418;border:1px solid #363c42;color:#eef2f7;width:100%}
+#desk #dTitle{font-size:15px;width:clamp(150px,20vw,360px);background:transparent;border-color:transparent;text-align:center}
+#desk #dTitle:hover{border-color:#434b53}
+#desk #dUndo,#desk #dRedo,#desk #dAdd,#desk #dPrev,#desk #dNext{font-size:19px}
+.dBar,.dRow{display:flex;gap:6px;align-items:center}
+.dBar{padding:12px 18px;justify-content:space-between;background:#16191c;border-bottom:1px solid var(--line)}
+.dPush{margin-left:auto}
+#dMain{display:grid;grid-template-columns:clamp(222px,18vw,315px) minmax(0,1fr) clamp(268px,21vw,340px);height:clamp(478px,60vh,940px)}
+.dSide,#dCenter,#dBottom{display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--tile);overflow:auto}
+#dCards{display:grid;gap:6px;overflow:auto;flex:1;align-content:start}
+#desk #dCards button{justify-content:flex-start;padding:6px;text-align:left;background:#20252b;border:1px solid transparent;gap:9px;cursor:grab}
+#desk #dCards .dOn{background:#283727;border-color:#799e55}
+#desk #dCards button:hover{border-color:#717d87}
+#dCards canvas{width:40%;height:54px;background:#101215;object-fit:contain;border-radius:4px}
+#dCards span,#dCards small{display:block;text-overflow:ellipsis;overflow:hidden}
+#dCards small{font:11px monospace;margin-top:5px}
+#desk small,#dInfo,#dCount{color:#abb6c4;line-height:1.45}
+#dCenter{background:#0d0f12;padding:12px 16px}
+#desk #dCenter select{width:auto}
+#dScreen{flex:1;min-height:195px;position:relative;overflow:hidden}
+#dFrame{position:absolute;inset:0;margin:auto;cursor:move;touch-action:none;box-shadow:0 2px 12px #0007}
+#dSeek{flex:1}
+#dTime{white-space:nowrap}
+#dProps label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#b5bec9;flex:1}
+#dProps .dRow:has(label){align-items:end}
+#dProps .dRow label:nth-child(2){flex:0 0 70px}
+#dLayer,#dProps .dRow{flex-shrink:0}
+#dProps .dRow:has(#dKeys){padding-top:13px;border-top:1px solid var(--line);margin-top:3px}
+#dKeys,#dLocal,#dKey{color:var(--lime)}
+.dFields{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+#dParams .dRow{margin:10px 0}
+#dParams button{flex:1}
+#dBottom{border-top:1px solid #363b40;padding:10px 14px 14px;height:clamp(298px,calc(40vh - 57px),650px)}
+#dScroll{overflow:auto;flex:1;position:relative;--gutter:144px}
+#dGrid{position:relative;isolation:isolate;user-select:none}
+.dTrack{display:flex;position:relative;height:30px;border-bottom:1px solid #30353b;align-items:center;background:#131619}
+.dTrack:first-child{height:25px;position:sticky;top:0;z-index:4;background:#20252a}
+#desk .dTrack .dLabel{position:sticky;left:0;z-index:3;width:var(--gutter);height:100%;background:#20252a;color:#b9c3cd;padding:5px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:none;border-radius:0;text-align:left;display:block}
+#desk .dTrack .dOn{color:var(--lime);background:#2b3929}
+.dRail{position:relative;flex:1;height:100%;cursor:crosshair;background-image:linear-gradient(to right,#ffffff10 1px,transparent 1px);touch-action:none}
+.dRail>span{position:absolute;top:5px;font:11px monospace;color:var(--sub);padding-left:4px;white-space:nowrap}
+.dBlock{position:absolute;top:2px;height:25px;background:#3a3c61;color:#ddd9ff;border:1px solid #585e8b;border-radius:4px;cursor:grab;touch-action:none}
+.dBlock.dOn{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+.dBlock.dClip{background:#20495a;color:#acf0ff;border-color:#358293;cursor:pointer}
+.dBlock.dClip.dOn{background:#425c30;color:#dcffb7;border-color:var(--lime)}
+.dBlock b{display:block;overflow:hidden;padding:4px 9px;white-space:nowrap;text-overflow:ellipsis;font-size:12px;font-weight:500;pointer-events:none}
+.dBlock i{position:absolute;top:0;height:100%;cursor:ew-resize;width:11px;background:#ffffff38}
+.dBlock em{position:absolute;top:0;right:0;height:100%;background:repeating-linear-gradient(-55deg,#fff2 0 2px,transparent 2px 5px);pointer-events:none}
+.dGem{position:absolute;top:10px;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);border:1px solid #302441;background:#f2eaff;cursor:ew-resize;touch-action:none}
+.dGem.dHot{background:var(--lime)}
+#dHead{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);z-index:2;pointer-events:none}
+#dHead:before{content:"";position:absolute;left:-5px;border-top:9px solid var(--gold);border-inline:6px solid transparent}
+.dRail canvas{width:100%;height:100%;position:absolute}
+#dProgress{background:#20252a;color:#fff;border:1px solid #48505a;border-radius:14px;padding:24px}
+#dProgress progress{display:block;width:300px;margin:20px auto;accent-color:var(--lime)}
+#dProgress::backdrop{background:#05070ab0}
+@media(max-width:1100px){.dBar,.dRow{flex-wrap:wrap}#dMain{grid-template-columns:203px minmax(0,1fr) 248px}.dSide,#dCenter{padding:9px}#desk #dRecipes{width:calc(100% - 42px)}#desk .logo{font-size:16px}}
+@media(max-width:850px){#dMain{display:flex;flex-direction:column;height:auto}#dCenter{order:-1;min-height:380px;height:53vh}#dCards{display:flex;flex:auto}#desk #dCards button{min-width:175px}#dScroll{--gutter:100px}#dBottom{height:380px}#dInfo{display:none}#desk .dBar{padding:8px}#desk button{padding:6px}#desk #dTitle{width:100%;text-align:left}#dProps{max-height:350px}#desk #dRecipes{width:calc(100% - 42px)}}
+.dBlock.dSound{background:#20564e;border-color:#358a78;height:19px;top:5px}
+.dClip i{z-index:1}
+#desk #dProps .dRow:has(#dKeys){padding-top:9px;margin-top:0}
+#desk #dProps{gap:8px}
+#desk #dFrame{max-width:100%}

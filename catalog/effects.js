@@ -35,14 +35,14 @@ const FX = (() => {
  ];
  const defs=groups.flatMap(([prefix,group,rows])=>rows.map(([title,en,note,color,x,y],i)=>
   ({id:prefix+'-0'+(i+1),title,en,group,note,color,x,y})));
- defs.push(...Graphics.defs);
+ defs.push(...Graphics.defs,...Assets.defs);
  const byId=new Map(defs.map(e=>[e.id,e]));
  const {sin,cos,PI,exp,abs,pow}=Math,TAU=PI*2;
  const frac=n=>n-Math.floor(n),clamp=n=>Math.max(0,Math.min(1,n));
  function layer(id,strength=byId.get(id)?.kind?1:.88){
   const d=byId.get(id);
   if(!d)throw Error('Неизвестный эффект');
-  return {...(d.kind?Graphics.defaults(id):{}),id,enabled:true,strength,speed:1,color:d.color,...(d.x!==undefined?{x:d.x,y:d.y}:{})}
+  return {...(d.kind==='asset'?Assets.defaults(id):d.kind?Graphics.defaults(id):{}),id,enabled:true,strength,speed:1,color:d.color,...(d.x!==undefined?{x:d.x,y:d.y}:{})}
  }
  const recipes=[
   ['Ночной дождь','city','CAM-01',.2,[['LT-02',.86],['ENV-03',.42],['ENV-01',.84]]],
@@ -51,10 +51,10 @@ const FX = (() => {
   ['Пламя','city','none',0,[['ENV-04',.82],['ENV-05',1],['PT-01',.85]]],
   ['Гроза','city','none',0,[['ENV-09',.85],['LT-08',.76],['ENV-08',.8],['ENV-01',.8]]]
  ];
- recipes.push(...Graphics.recipes);
+ recipes.push(...Graphics.recipes,...Assets.recipes,...audioScenes);
  function recipe(i){
   const [,scene,camera,cameraStrength,items]=recipes[i];
-  return {id:'MIX',duration:4,scene,camera,cameraStrength,layers:items.map(([key,v,options])=>({...layer(key,v),...options}))}
+  return {...(i>=16?{audio:sceneAudio(i-16)}:{}),id:'MIX',duration:4,scene,camera,cameraStrength,layers:items.map(([key,v,options])=>({...layer(key,v),...options}))}
  }
  function rng(seed){
   let v=seed>>>0;
@@ -380,9 +380,10 @@ const FX = (() => {
   }
   c.restore();return mode
  }
- function renderLayers(target,layers,seconds,foreground=null){
+ function renderLayers(target,layers,seconds,foreground=null,duration=4){
   for(const L of layers){
    if(!L.enabled||L.strength===0)continue;
+   if(Assets.byId.has(L.id)){Assets.draw(target,L,seconds,duration);continue}
    if(byId.get(L.id).kind){Graphics.draw(target,L,seconds);continue}
    const mode=renderLayer(cx,target.canvas,L,seconds,foreground);
    target.save();target.globalCompositeOperation=mode;target.globalAlpha=L.strength;
@@ -402,7 +403,7 @@ function cropLeft(p){
  // Keep the lighthouse visible in the portrait guide composition.
  return p.scene==='bay'&&p.layers.some(l=>l.id==='TX-07')?140:328.125
 }
-function renderMix(c,p,t,bypass=false){
+function renderMix(c,p,t,bypass=false,tracks=null){
  const u=limit(t/p.duration);
  const vert=c.canvas.width<c.canvas.height;
  const src=vert?cover.getContext('2d'):c;
@@ -419,10 +420,13 @@ function renderMix(c,p,t,bypass=false){
   m.drawImage(art[p.scene+'-3'],480+x-720*z,270+y-405*z,1440*z,810*z);
   mask=front
  }
- if(!vert){FX.renderLayers(c,p.layers,t,mask);return}
+ if(tracks)return Project.paintLayers(c,p,t,mask,tracks);
+ const layers=Assets.resolve(p,t,c.canvas.width,c.canvas.height);
+ if(!vert){FX.renderLayers(c,layers,t,mask,p.duration);return}
  // Reflow vector labels and charts at portrait resolution. Crop landscape artwork only.
- for(const l of p.layers){
+ for(const l of layers){
   if(!l.enabled||!l.strength)continue;
+  if(Assets.byId.has(l.id)){Assets.draw(c,l,t,p.duration);continue}
   if(FX.byId.get(l.id).kind){Graphics.draw(c,l,t);continue}
   src.drawImage(c.canvas,cropLeft(p),0,303.75,540);
   FX.renderLayers(src,[l],t,mask);crop()
@@ -444,10 +448,16 @@ function validateMix(p){
   a.speed=number(l.speed,.25,2);a.enabled=l.enabled;a.color=l.color;
   if('x' in a){a.x=number(l.x,0,960);a.y=number(l.y,0,540)}
   if(FX.byId.get(l.id).kind){
-   Object.assign(a,Graphics.validate(l));
+   Object.assign(a,Assets.byId.has(l.id)?Assets.validate(l,check,number):Graphics.validate(l));
    check(a.delay<p.duration&&(!a.cues?.length||a.delay+a.cues.at(-1)<p.duration))
+  }
+  if(l.bind!==undefined){
+   const b=l.bind;
+   check(Assets.bindable(l.id)&&Assets.byId.has(b?.id)&&typeof b.point==='string'&&Object.hasOwn(Assets.sockets(b.id),b.point));
+   a.bind={id:b.id,point:b.point}
   }
   return a
  });
- return {...(p.vertical?{vertical:true}:{}),id:'MIX',duration:number(p.duration,.5,12),scene:p.scene,camera:p.camera,cameraStrength:number(p.cameraStrength),layers}
+ check(layers.every(l=>!l.bind||seen.has(l.bind.id)));
+ return {...(p.audio!==undefined?{audio:Sound.validate(p.audio,p)}:{}),...(p.vertical?{vertical:true}:{}),id:'MIX',duration:number(p.duration,.5,12),scene:p.scene,camera:p.camera,cameraStrength:number(p.cameraStrength),layers}
 }

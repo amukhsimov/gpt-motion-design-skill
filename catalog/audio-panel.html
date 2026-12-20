@@ -1,0 +1,40 @@
+<div id="audioPanel">
+ <div class="panel" id="audioTimeline">
+  <div class="row space wrap">
+   <div class="row"><h2>Дорожки</h2><span class="small" id="trackCount"></span><span id="peak" class="badge"></span></div>
+   <div class="row wrap">
+    <button id="autoSound">Автоподбор</button><button id="clearAudio">Очистить</button>
+    <button id="importSound">＋ Файл</button><input hidden id="soundFile" type="file" accept="audio/*">
+    <button id="loadMix">Открыть JSON</button><button id="saveAudio" class="primary">↓ WAV</button>
+   </div>
+  </div>
+  <div id="audioShelf">
+   <select id="soundChoice" aria-label="Звук"></select><button id="trySound">▶︎ Проба</button><button id="addSound">＋</button><button hidden id="forgetMobile">Убрать запись</button>
+  </div>
+  <div class="row wrap soundHead">
+   <label>Общий уровень <input type="range" id="bus" min="-60" max="6" step="1"><output id="busVal"></output></label>
+   <label>Сцена <input type="number" id="audioLength" min=".5" max="12" step=".1"> с</label>
+   <select id="audioFormat" aria-label="Пропорции"><option value="wide">16:9</option><option value="tall">9:16</option></select>
+   <span class="small" id="soundMode"></span>
+  </div>
+  <div id="audioRows"></div>
+  <div id="audioTip" class="soft">Перетащите волну для сдвига. M выключает дорожку, S оставляет её соло. Эти настройки попадают в экспорт.</div>
+  <p id="soundStatus" role="status"></p>
+ </div>
+ <div id="clipPanel" class="panel">
+  <div class="row space wrap"><h2 id="clipName"></h2><div class="row wrap">
+   <button id="cuePreview">▶︎ Проба</button><button id="saveStem">↓ Соло WAV</button><button id="duplicate">Копия</button><button id="dropTrack">Удалить</button>
+  </div></div>
+  <div class="audioFields">
+   <div>
+    <label class="audioField">Привязка<select id="sourceAudio"></select></label>
+    <label class="audioField">Событие<select id="eventAudio"></select></label>
+    <label class="audioField">Сдвиг, с<input id="offsetAudio" type="number" step=".01" min="-12" max="12"></label>
+    <label class="audioField">Длина, с<input id="trimAudio" type="number" step=".01" min="0" max="12"></label>
+    <div class="row wrap"><label><input type="checkbox" id="repeatAudio"> Повтор</label><span class="soft">Длина 0 — автоматически</span></div>
+   </div>
+   <div id="audioSliders"></div>
+  </div>
+  <p class="soft" id="audioTimes"></p>
+ </div>
+</div>

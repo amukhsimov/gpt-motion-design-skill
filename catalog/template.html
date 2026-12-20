@@ -2,7 +2,7 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Motion Design — Каталог эффектов</title>
+<title>Motion Design — Редактор сцен</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101214;color:#f3f5f5;font:14px Arial,sans-serif;--line:#303438;--lime:#bdfb75;--sub:#a1a8af;color-scheme:dark}
 button,select,input{font:inherit;accent-color:var(--lime)}button,select,input[type=color]{cursor:pointer}button,select,input[type=search]{border:1px solid #373d40;color:inherit;border-radius:9px;background:#222629;padding:10px 14px}button:hover,select:hover{background:#33383b}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #bdfb75;outline-offset:2px}
@@ -66,9 +66,13 @@ input[type=color]{width:24px;height:24px;background:none;border:0;padding:0}inpu
 @media(max-width:790px){header{height:auto;flex-wrap:wrap;padding-block:12px;gap:12px}#tabs{order:3;width:100%;justify-content:space-evenly}#tabs button{flex:1;justify-content:center;font-size:13px}.film #view.compare{aspect-ratio:8/9}.film #view{height:auto;max-height:none}.film .top label{font-size:12px}.film .top select{max-width:52%}#scene{max-width:49%}.film .top .kicker{display:none}}
 @media(max-width:490px){.film .top label{display:none}.film h1{font-size:22px}.film .top select{max-width:48%}#tabs button{padding:8px 3px}#tabs{flex-wrap:nowrap}.film .row.player{gap:5px}.film #time{display:none}}
 /*mixer.css*/
+/*audio-panel.css*/
+/*studio.css*/
 </style>
-<header><div class="logo"><svg width="32" height="32" viewBox="0 0 32 32" fill="#bdfb75"><path d="M0 26 10 6h6L6 26zm10 0L20 6h6L16 26zm10 0 9-18v18z"/></svg>Motion Design <span class="badge">v0.7</span></div>
-<nav class="row" id="tabs"><button>Движение <span>17</span></button><button>Камера <span>10</span></button><button>Переходы <span>12</span></button><button>Свет <span>9</span></button><button>Частицы <span>9</span></button><button>Среда <span>9</span></button><button>Текст <span>9</span></button><button>Графика <span>9</span></button></nav>
+<body class="workbench">
+/*studio.html*/
+<header><div class="logo"><svg width="32" height="32" viewBox="0 0 32 32" fill="#bdfb75"><path d="M0 26 10 6h6L6 26zm10 0L20 6h6L16 26zm10 0 9-18v18z"/></svg>Motion Design <span class="badge">v1.0</span></div>
+<nav class="row" id="tabs"><button>Движение <span>17</span></button><button>Камера <span>10</span></button><button>Переходы <span>12</span></button><button>Свет <span>9</span></button><button>Частицы <span>9</span></button><button>Среда <span>9</span></button><button>Текст <span>9</span></button><button>Графика <span>9</span></button><button>Объекты <span>18</span></button><button>Персонажи <span>6</span></button><button>Звук <span>30</span></button></nav>
 <div class="row"><button id="copy"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="5" width="10" height="10" rx="2"/><path d="M11 3V1H1v10h2"/></svg>Копировать<span class="wide">настройки</span></button><button class="primary" id="save">↓ JSON</button></div></header>
 <main><aside><div class="row space"><h2>Эффекты</h2><span class="small" id="total"></span></div><input id="search" type="search" placeholder="Поиск по названию или ID" aria-label="Поиск эффектов"><nav id="items"></nav></aside>
 <section><select id="mobile" aria-label="Эффект"></select>
@@ -76,7 +80,7 @@ input[type=color]{width:24px;height:24px;background:none;border:0;padding:0}inpu
 <div id="stage">
 <div class="row top"><span class="kicker">Предпросмотр</span><select id="recipes" aria-label="Готовые композиции"><option value="">Моя композиция</option></select><select id="scene" aria-label="Первая сцена"><option value="bay">Бухта</option><option value="city">Город</option></select><select id="mixCamera" aria-label="Движение камеры"><option value="none">Без камеры</option></select><label for="other">Сравнить с</label><select id="other" aria-label="Сравнить с"></select></div>
 <canvas id="view" aria-label="Движение объекта"></canvas>
-<div class="row player"><button class="primary" id="play" aria-label="Пауза">Ⅱ</button><button id="start" aria-label="С начала">↺</button><input id="seek" type="range" min="0" max="1000" aria-label="Позиция"><span class="small" id="time"></span><select id="rate" aria-label="Скорость просмотра"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div></div>
+<div class="row player"><button class="primary" id="play" aria-label="Пауза">Ⅱ</button><button id="start" aria-label="С начала">↺</button><button id="monitor" aria-pressed="false">Вкл. звук</button><input id="seek" type="range" min="0" max="1000" aria-label="Позиция"><span class="small" id="time"></span><select id="rate" aria-label="Скорость просмотра"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div></div>
 <div class="grid"><div class="panel" id="landscapes"><h2 id="sceneTitle">Сцена</h2><div id="scenes" class="row">
 <button data-id="bay"><canvas width="320" height="180"></canvas><span>Бухта · закат</span></button>
 <button data-id="city"><canvas width="320" height="180"></canvas><span>Город · ночь</span></button></div>
@@ -89,13 +93,17 @@ input[type=color]{width:24px;height:24px;background:none;border:0;padding:0}inpu
 <p class="soft">Светлые участки открываются первыми. Маска 160 × 90 попадёт в JSON.</p><input type="file" id="maskfile" aria-label="Загрузить маску" accept="image/png,image/jpeg,image/webp"></div>
 <div id="colors" class="field">Цвет<div id="swatches" class="row"></div><input type="color" id="color" value="#c0f96d" aria-label="Свой цвет"></div>
 <div class="soft">JSON сохраняет основной эффект. Скорость просмотра и сравнение в него не входят.</div></div></div>
+/*audio-panel.html*/
 /*mixer.html*/
 </section></main><div role="status" id="toast" hidden></div>
 <script>
 const motion=/*DATA*/;
 /*RENDER*/
+/*assets.js*/
 /*graphics.js*/
+/*sound.js*/
 /*effects.js*/
+/*project.js*/
 let all=motion,tab=0;
 const variable=['CAM-01','CAM-02','CAM-04','CAM-05','CAM-06','CAM-07','CAM-08','CAM-09','CAM-10','TR-06','TR-07','TR-09','TR-10','TR-11'];
 const $=id=>document.getElementById(id), ctx=id=>$(id).getContext('2d');
@@ -113,10 +121,11 @@ function sample(i,u,s){
  return p
 }
 function list(){
+ if(tab===10)return audioUI.library();
  let term=$('search').value.trim().toLowerCase(),group='',n=0;$('items').replaceChildren();
  all.map((e,i)=>[e,i]).sort(([a],[b])=>all.findIndex(x=>x.group===a.group)-all.findIndex(x=>x.group===b.group)).forEach(([e,i])=>{
-  if(![e.id,e.group,e.title,e.note,e.en].join(' ').toLowerCase().includes(term))return;
-  if(e.group!==group){group=e.group;let h=document.createElement('h3');h.textContent=group;$('items').append(h)}
+  if(![e.id,e.group,e.title,e.note,e.en,e.category].join(' ').toLowerCase().includes(term))return;
+  if((e.category||e.group)!==group){group=e.category||e.group;let h=document.createElement('h3');h.textContent=group;$('items').append(h)}
   const btn=document.createElement('button');btn.className=(tab>=3?e.id===selected:i===index)?'active':'';
   if(tab>=3&&mix.layers.some(l=>l.id===e.id))btn.classList.add('included');
   if(tab){
@@ -124,6 +133,9 @@ function list(){
   }else{
   let line=e.points.filter((p,k)=>k%10===0).map(([x,y],k)=>(k*.5+1)+','+(20-(x+240)*.031+y*.035)).join(' ');
   btn.innerHTML='<svg width="32" height="24"><polyline points="'+line+'" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'+e.title+'<span class="num">'+e.id.slice(-2)+'</span>';
+  }
+  if(e.kind==='asset'){
+   btn.classList.add('assetItem');btn.prepend(Assets.thumbnail(e))
   }
   btn.onclick=()=>choose(i);$('items').append(btn);n++
  });
@@ -187,6 +199,7 @@ function draw(){
   dot(q,X(u),Y(sample(i,u,s)[0]),4.6,col)
  });
  }
+ if(tab===10)$('audioRows').style.setProperty('--needle',100*u+'%');
  $('time').textContent=(u*playDuration()).toFixed(2)+' / '+(playDuration()).toFixed(1)+' с';$('seek').value=1000*u
 }
 function update(){
@@ -201,7 +214,7 @@ function update(){
  Array.from($('swatches').children).forEach((el,i)=>el.classList.toggle('chosen',palette[i]===$('color').value));draw()
 }
 function tick(t){
- if(active&&loaded){if(last)pos+=(t-last)/1000*+$('rate').value/playDuration();
+ if(active&&loaded){const clock=audioUI.seconds();if(clock!==null)pos=clock/playDuration();else if(last)pos+=(t-last)/1000*+$('rate').value/playDuration();
  if(all[index].id==='CAM-03'&&$('other').value==='-1')pos%=1;else if(pos>1+.45/playDuration())pos=0;draw()}
  last=t;requestAnimationFrame(tick)
 }
@@ -225,6 +238,7 @@ async function copy(text){
 $('copy').onclick=()=>{if(canExport())copy(JSON.stringify(preset()))};$('id').onclick=()=>copy($('id').textContent);
 $('save').onclick=()=>{if(!canExport())return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(preset(),null,2)],{type:'application/json'}));a.download=preset().id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
 function switchTab(n){
+ audioUI.switchTo(n);
  $('view').style.cursor='default';
  $('view').setAttribute('aria-label',n?'Предпросмотр сцены':'Движение объекта');
  if(n<3){
@@ -242,6 +256,7 @@ function switchTab(n){
  $('chart').hidden=$('colors').hidden=!!tab;
  $('search').value='';$('items').scrollTop=0;
  $('other').replaceChildren(new Option('Без сравнения',-1));$('mobile').replaceChildren();
+ if(n===10)return audioUI.open();
  if(n>=3)return openMixer(n);
  all.forEach((e,i)=>{for(let id of ['mobile','other'])$(id).add(new Option(e.id+' · '+e.title,i))});
  choose([5,6,11][n])
@@ -268,13 +283,17 @@ $('maskfile').onchange=async e=>{
 palette.forEach((c,i)=>{let el=document.createElement('button');el.title=names[i];el.className='dot';el.style.backgroundColor=c;el.onclick=()=>{$('color').value=c;update()};$('swatches').append(el)});
 $('mobile').onchange=e=>choose(+e.target.value);$('search').oninput=list;
 $('other').onchange=update;for(let id of ['duration','power','color'])$(id).oninput=update;
-$('play').onclick=()=>{active=!active;if(active&&pos>=1)pos=0;last=0;update()};
-$('start').onclick=()=>{active=true;pos=0;last=0;update()};
+$('play').onclick=()=>audioUI.trigger();
+$('start').onclick=()=>audioUI.trigger(true);
 $('reset').onclick=()=>{$('scene').value='bay';$('shape').value='star';$('duration').value=1.8;$('power').value=100;$('color').value=palette[0];$('other').value=-1;$('rate').value=1;pos=.25;update()};
-$('seek').oninput=e=>{active=false;pos=e.target.value/1000;update()};
+$('seek').oninput=e=>{audioUI.stop();active=false;pos=e.target.value/1000;update()};
 $('graph').onpointerdown=e=>{active=false;pos=Math.min(1,Math.max(0,(e.offsetX-34)/($('graph').clientWidth-43)));update()};
 /*composer.js*/
 /*editor.js*/
-window.onresize=draw;switchTab(7);pos=.78;update();requestAnimationFrame(tick)
+/*asset-editor.js*/
+/*audio-panel.js*/
+window.onresize=draw;switchTab(10);pos=0;update();requestAnimationFrame(tick)
+/*encode.js*/
+/*studio.js*/
 </script>
 </html>

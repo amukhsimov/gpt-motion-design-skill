@@ -1,8 +1,8 @@
 # Motion Design
 
-**0.7.0 · 84 пресета · 17 движений, 10 камер, 12 переходов, 27 эффектов света, частиц и среды, 9 текстовых и 9 графических пресетов** · [Интерактивный каталог](motion-design/references/catalog.html) · [Как применить JSON к ролику](motion-design/README.md#интерактивный-каталог)
+**1.0.0 · 30 звуков и 108 визуальных пресетов · 17 движений, 10 камер, 12 переходов, 27 эффектов света, частиц и среды, 9 текстовых и 9 графических пресетов, 18 объектов и 6 персонажей** · [Редактор сцен](motion-design/references/catalog.html) · [Как применить JSON к ролику](motion-design/README.md#редактор-сцен)
 
-Начните с «Динамики заказов». Измените числа под кадром, выберите формат и сохраните все слои в MIX.json. [Текст и инфографика](motion-design/README.md#текст-и-инфографика). [Настройки и рендер MP4](motion-design/README.md#композиции-из-нескольких-эффектов).
+Откройте [демопроект](motion-design/references/journey.json) в редакторе или используйте его встроенную копию. Выберите слой «Земля», передвиньте ромб на шкале и запустите просмотр. Экспортируйте MP4, WAV или весь редактируемый проект MDP. [Инструкция по монтажу](motion-design/README.md#редактор-сцен). [Звук и синхронизация](motion-design/README.md#звук-и-синхронизация). [Объекты, персонажи и привязки](motion-design/README.md#объекты-и-персонажи). [Текст и инфографика](motion-design/README.md#текст-и-инфографика). [Настройки и рендер MP4](motion-design/README.md#композиции-из-нескольких-эффектов).
 
 Скачайте HTML и откройте его локально. На странице файла в GitHub для этого есть Download raw file. Публиковать сайт не требуется.
 
@@ -30,18 +30,18 @@
 
 ### С восстановленной историей через Git
 
-Если есть отдельный файл motion-design-v0.7.0.bundle, поместите его рядом с пустым каталогом для работы и выполните команды из родительской папки. Подставьте адрес своего пустого репозитория. Потребуются Git и авторизация на GitHub с возможностью загрузить workflow.
+Если есть отдельный файл motion-design-v1.0.0.bundle, поместите его рядом с пустым каталогом для работы и выполните команды из родительской папки. Подставьте адрес своего пустого репозитория. Потребуются Git и авторизация на GitHub с возможностью загрузить workflow.
 
 ```sh
-git clone -b main motion-design-v0.7.0.bundle motion-design
+git clone -b main motion-design-v1.0.0.bundle motion-design
 cd motion-design
 git remote set-url origin https://github.com/OWNER/motion-design.git
 git push -u origin main
 git push origin v0.1 v0.2 v0.3
-git push origin v0.7.0
+git push origin v1.0.0
 ```
 
-Ранние коммиты восстановлены из трёх сохранённых ZIP. Публикацию релиза запускает отправка тега вида vX.Y.Z с workflow, поэтому тег v0.7.0 отправляется отдельно. Теги v0.3.1 и v0.4.0 останутся локальными, если не отправлять их отдельно. При использовании ZIP вместо bundle можно создать первый тег на текущем коммите main через GitHub или Git. Для автоматического выпуска отправьте тег Git-командой, не создавая релиз вручную.
+Ранние коммиты восстановлены из трёх сохранённых ZIP. Публикацию релиза запускает отправка тега вида vX.Y.Z с workflow, поэтому тег v1.0.0 отправляется отдельно. Теги v0.3.1 и v0.4.0 останутся локальными, если не отправлять их отдельно. При использовании ZIP вместо bundle можно создать первый тег на текущем коммите main через GitHub или Git. Для автоматического выпуска отправьте тег Git-командой, не создавая релиз вручную.
 
 ## Сборка и следующие выпуски
 
@@ -56,12 +56,16 @@ python build.py --test
 
 1. Откройте проект в среде, где скиллу доступны файлы. Для изменений создайте отдельную ветку. Проверьте изменения в коде и тестах. Внесите новую версию X.Y.Z в VERSION, заголовок motion-design/README.md и CHANGELOG.md. Сохраните совместимость старых примеров.
 2. После отправки pull request или обновления main GitHub Actions проверяет архив. Отправка в main сама по себе не создаёт релиз.
-3. Для выпуска создайте новый тег на проверенном коммите. Например, после изменения версии на 0.8.0 выполните `git tag v0.8.0` и `git push origin v0.8.0`. Только при совпадении тега с VERSION и успешных проверках workflow создаст GitHub Release с ZIP. Для этого GitHub Actions должен иметь право записи contents на стадии release.
+3. Для выпуска создайте новый тег на проверенном коммите. Например, после изменения версии на 1.0.1 выполните `git tag v1.0.1` и `git push origin v1.0.1`. Только при совпадении тега с VERSION и успешных проверках workflow создаст GitHub Release с ZIP. Для этого GitHub Actions должен иметь право записи contents на стадии release.
 4. Установленные копии скилла обновляются отдельно. При работе без подключения GitHub загрузите текущий ZIP в чат, запросите обновлённый пакет и внесите изменения в репозиторий. Выбор эффекта в чате сам по себе не отправляет код в облако.
 
 ## Разработка каталога
 
-Пресеты TX и DG находятся в catalog/graphics.js, ввод данных реализован в catalog/editor.js. Общий движок композиций находится в catalog/effects.js. Интерфейс слоёв используют catalog/composer.js, mixer.css и mixer.html. После изменений пересоберите HTML. Для MP4 из MIX установите Chromium, как показано ниже. Пример из корня проекта — `python motion-design/scripts/render_motion.py storm.mp4 --preset motion-design/references/storm.json`.
+Модель MDP, расчёт времени, трансформации и переходы находятся в catalog/project.js. Интерфейс собран из catalog/studio.js, .css и .html. Браузерный экспорт реализован в catalog/encode.js. scripts/render_project.py использует тот же код отрисовки и микширования через Playwright.
+
+Синтез, событийные привязки и стереомикшер находятся в catalog/sound.js, интерфейс в catalog/audio-panel.js, .html и .css. Для экспорта всех звуков из корня проекта используйте `python motion-design/scripts/export_sounds.py sounds.zip`.
+
+Векторные рисунки, движения и привязки реализованы в catalog/assets.js, элементы управления — в catalog/asset-editor.js. Пресеты TX и DG находятся в catalog/graphics.js, ввод данных реализован в catalog/editor.js. Общий движок композиций находится в catalog/effects.js. Интерфейс слоёв используют catalog/composer.js, mixer.css и mixer.html. После изменений пересоберите HTML. Для MP4 из MIX установите Chromium, как показано ниже. Пример из корня проекта — `python motion-design/scripts/render_motion.py storm.mp4 --preset motion-design/references/storm.json`.
 
 Сцены «Бухта» и «Город» можно пересобрать командой python catalog/landscapes.py. Исходные слои PNG хранятся в motion-design/references/scenes. Каталог встраивает их в HTML автоматически при сборке через python catalog/generate.py. Для CAM и TR меняйте реализацию в scripts/cinema.py внутри скилла и в catalog/cinema.js. Обзор собирается через python motion-design/scripts/render_motion.py overview.mp4 --reel both. Для короткого фильма без подписей используйте python motion-design/scripts/postcard.py short.mp4.
 
@@ -73,6 +77,9 @@ python -m playwright install chromium
 python catalog/test_browser.py
 python catalog/test_mix.py
 python catalog/test_graphics.py
+python catalog/test_assets.py
+python catalog/test_sound.py
+python catalog/test_project.py
 ```
 
 Для системного браузера укажите переменную окружения CHROMIUM с путём к исполняемому файлу. Тест сравнивает 101 точку на каждом из 17 движений при силе 73%, проверяет JSON, поиск, переключение, мобильную ширину и запуск воспроизведения.

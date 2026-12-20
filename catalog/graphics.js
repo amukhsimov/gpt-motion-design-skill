@@ -103,9 +103,10 @@ const Graphics=(()=>{
   const k=+l.id.at(-1),s=l.text.trim(),a=l.color,vert=W<H;
   const x=l.x*W/960,y=l.y*H/540,sec=t*l.speed,p=ease(sec/1.05);
   if(k===7){
-   const side=x>W/2?-1:1,bw=Math.min(310*l.scale,W*.45),h=76*l.scale;
+   const water=l.attachedTo==='OB-02',wind=l.attachedTo==='OB-09';
+   const side=water?1:x>W/2?-1:1,bw=Math.min(310*l.scale,W*.45),h=76*l.scale;
    const end=Math.max(10,Math.min(W-bw-10,x+side*112-(side<0?bw:0)));
-   const Y=Math.max(h/2+10,Math.min(H-h/2-10,y+(y>H/2?-86:86)));
+   const Y=Math.max(h/2+10,Math.min(H-h/2-10,y+(water?162:wind?(vert?-195:-132):y>H/2?-86:86)));
    dot(c,x,y,12*p,a+'55');dot(c,x,y,5*p,a);
    const X=side>0?end:end+bw;
    line(c,[[x,y],[x+(X-x)*.55*p,y+(Y-y)*p],[x+(X-x)*p,y+(Y-y)*p]],white,2);

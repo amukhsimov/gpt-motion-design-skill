@@ -43,3 +43,18 @@ header{height:auto;flex-wrap:wrap;padding-block:12px}
 #mixer{align-items:start}
 #mixer>.panel:first-child>.row{flex-wrap:wrap}
 @media(min-width:941px){#mixer>.panel:first-child{position:sticky;top:10px}}
+#tabs{grid-template-columns:repeat(10, minmax(0,1fr))}
+#items .assetItem{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;padding:6px 4px;font-size:13px}
+.assetItem canvas{width:42px;height:42px;background:#141c25;border-radius:9px}
+.assetItem span:nth-child(2){display:grid;gap:3px;overflow-wrap:anywhere}
+.assetItem .num{font-size:11px}
+#assetEditor{font-size:13px}
+#assetEditor>.row{margin:12px 0}
+.assetGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;font-size:13px;color:#bbc4cb}
+.assetGrid label{display:grid;gap:6px;min-width:0}
+.assetGrid select,#pointRow select{padding:8px;width:100%;min-width:0;color:#f1f5f9}
+#pointRow select{width:auto}
+.attach{width:100%;justify-content:center;color:var(--lime);background:#202e28;margin:6px 0;border:1px solid #365344}
+@media(max-width:1220px){#tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:560px){#tabs button{font-size:11px;letter-spacing:-.2px}}
+@media(max-width:440px){#tabs{display:flex;flex-wrap:wrap}#tabs button{flex:1 0 22%;font-size:12px}}

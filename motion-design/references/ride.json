@@ -1,0 +1,55 @@
+{
+  "id": "MIX",
+  "duration": 4,
+  "scene": "city",
+  "camera": "CAM-01",
+  "cameraStrength": 0.13,
+  "layers": [
+    {
+      "id": "LT-02",
+      "enabled": true,
+      "strength": 0.55,
+      "speed": 1,
+      "color": "#ffe0a1"
+    },
+    {
+      "ground": true,
+      "scale": 0.72,
+      "delay": 0,
+      "angle": 0,
+      "flip": false,
+      "accent": "#5abeff",
+      "action": "animate",
+      "path": "line",
+      "endX": 744,
+      "endY": 427,
+      "id": "OB-10",
+      "enabled": true,
+      "strength": 1,
+      "speed": 1,
+      "color": "#5ae2bd",
+      "x": 216,
+      "y": 427
+    },
+    {
+      "id": "LT-01",
+      "enabled": true,
+      "strength": 0.7,
+      "speed": 1,
+      "color": "#ffc365",
+      "x": 480,
+      "y": 155,
+      "bind": {
+        "id": "OB-10",
+        "point": "tip"
+      }
+    },
+    {
+      "id": "ENV-01",
+      "enabled": true,
+      "strength": 0.58,
+      "speed": 1,
+      "color": "#bbdeff"
+    }
+  ]
+}

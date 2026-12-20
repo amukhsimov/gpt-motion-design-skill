@@ -21,6 +21,7 @@ with sync_playwright() as lib, tempfile.TemporaryDirectory() as tmp:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.set_content((root/'motion-design'/'references'/'catalog.html').read_text(encoding='utf8'))
     page.wait_for_function('loaded')
+    page.click('#openCatalog')
     for tab, prefix in [(1,'CAM'),(2,'TR')]:
         page.locator('#tabs button').nth(tab).click()
         ids=[key for key in EFFECTS if key.startswith(prefix)]
